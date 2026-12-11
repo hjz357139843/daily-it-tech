@@ -29,6 +29,12 @@ function getDevMenuHint() {
 }
 
 export default function HomeScreen() {
+  const todayTech = {
+    category: "Git",
+    name: "ブランチ",
+    description: "作業を本流から分けて、安全に並行開発できる仕組み。",
+  };
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
@@ -37,6 +43,12 @@ export default function HomeScreen() {
           <ThemedText type="title" style={styles.title}>
             今日の IT&nbsp;技術
           </ThemedText>
+        </ThemedView>
+
+        <ThemedView type="backgroundElement" style={styles.card}>
+          <ThemedText type="small">{todayTech.category}</ThemedText>
+          <ThemedText type="title">{todayTech.name}</ThemedText>
+          <ThemedText>{todayTech.description}</ThemedText>
         </ThemedView>
 
         <ThemedText type="code" style={styles.code}>
@@ -93,6 +105,12 @@ const styles = StyleSheet.create({
     alignSelf: "stretch",
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.four,
+    borderRadius: Spacing.four,
+  },
+  card: {
+    gap: Spacing.two,
+    alignSelf: "stretch",
+    padding: Spacing.four,
     borderRadius: Spacing.four,
   },
 });
