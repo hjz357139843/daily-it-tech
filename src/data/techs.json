@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "category": "Git",
+    "name": "ブランチ",
+    "description": "作業を本流から分けて、安全に並行開発できる仕組み。",
+    "url": "https://git-scm.com/book/ja/v2"
+  },
+  {
+    "id": 2,
+    "category": "JavaScript",
+    "name": "変数",
+    "description": "値に名前を付けて保存し、後から何度でも使えるようにする仕組み。",
+    "url": "https://developer.mozilla.org/ja/docs/Learn_web_development/Core/Scripting/Variables"
+  },
+  {
+    "id": 3,
+    "category": "React Native",
+    "name": "Flexbox",
+    "description": "画面の部品を縦や横に並べ、サイズに合わせて配置できるレイアウト方法。",
+    "url": "https://reactnative.dev/docs/flexbox"
+  },
+  {
+    "id": 4,
+    "category": "Web",
+    "name": "HTTP",
+    "description": "ブラウザーとサーバーがデータをやり取りするための通信ルール。",
+    "url": "https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Overview"
+  },
+  {
+    "id": 5,
+    "category": "データベース",
+    "name": "SELECT文",
+    "description": "データベースのテーブルから、必要なデータを取り出すためのSQL文。",
+    "url": "https://www.postgresql.jp/document/current/html/tutorial-select.html"
+  },
+  {
+    "id": 6,
+    "category": "ネットワーク",
+    "name": "DNS",
+    "description": "ドメイン名を、通信に使うIPアドレスに変換する仕組み。",
+    "url": "https://developer.mozilla.org/ja/docs/Glossary/DNS"
+  },
+  {
+    "id": 7,
+    "category": "セキュリティ",
+    "name": "多要素認証",
+    "description": "パスワードに加えてスマホなど別の要素でも本人確認を行い、不正ログインを防ぐ仕組み。",
+    "url": "https://www.ipa.go.jp/security/anshin/measures/account_security.html"
+  },
+  {
+    "id": 8,
+    "category": "CLI",
+    "name": "コマンドライン",
+    "description": "文字でコマンドを入力して、コンピューターを操作する方法。",
+    "url": "https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Environment_setup/Command_line"
+  },
+  {
+    "id": 9,
+    "category": "デザイン",
+    "name": "色のコントラスト",
+    "description": "文字と背景の明るさの差を十分に取り、誰にでも読みやすくする考え方。",
+    "url": "https://developer.mozilla.org/ja/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast"
+  },
+  {
+    "id": 10,
+    "category": "TypeScript",
+    "name": "静的型付け",
+    "description": "変数などの型をチェックして、実行する前に間違いを見つけやすくする仕組み。",
+    "url": "https://typescriptbook.jp/overview/features"
+  }
+]
