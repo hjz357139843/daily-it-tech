@@ -1,13 +1,14 @@
 import * as Device from "expo-device";
-import { Platform, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Platform, ScrollView, StyleSheet } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AnimatedIcon } from "@/components/animated-icon";
 import { HintRow } from "@/components/hint-row";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { WebBadge } from "@/components/web-badge";
-import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
+import { MaxContentWidth, Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 
 function getDevMenuHint() {
   if (Platform.OS === "web") {
@@ -29,6 +30,21 @@ function getDevMenuHint() {
 }
 
 export default function HomeScreen() {
+  const insets = useSafeAreaInsets();
+  const theme = useTheme();
+
+  // NativeTabs insets the first ScrollView on iOS, and the bottom edge on Android.
+  const contentPlatformStyle = Platform.select({
+    android: {
+      paddingTop: insets.top,
+      paddingLeft: insets.left,
+      paddingRight: insets.right,
+    },
+    web: {
+      paddingTop: Spacing.six,
+    },
+  });
+
   const todayTech = {
     category: "Git",
     name: "ブランチ",
@@ -36,12 +52,15 @@ export default function HomeScreen() {
   };
 
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
+    <ScrollView
+      style={[styles.scrollView, { backgroundColor: theme.background }]}
+      contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}
+    >
+      <ThemedView style={styles.container}>
         <ThemedView style={styles.heroSection}>
           <AnimatedIcon />
           <ThemedText type="title" style={styles.title}>
-            今日の IT&nbsp;技術
+            今日の{"\n"}IT&nbsp;技術
           </ThemedText>
         </ThemedView>
 
@@ -68,30 +87,29 @@ export default function HomeScreen() {
         </ThemedView>
 
         {Platform.OS === "web" && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      </ThemedView>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  scrollView: {
     flex: 1,
-    justifyContent: "center",
-    flexDirection: "row",
   },
-  safeArea: {
-    flex: 1,
+  contentContainer: {
+    alignItems: "center",
+  },
+  container: {
+    width: "100%",
+    maxWidth: MaxContentWidth,
     paddingHorizontal: Spacing.four,
+    paddingBottom: Spacing.three,
     alignItems: "center",
     gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
   },
   heroSection: {
     alignItems: "center",
-    justifyContent: "center",
-    flex: 1,
-    paddingHorizontal: Spacing.four,
+    paddingVertical: Spacing.six,
     gap: Spacing.four,
   },
   title: {
