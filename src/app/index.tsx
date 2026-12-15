@@ -9,6 +9,7 @@ import { ThemedView } from "@/components/themed-view";
 import { WebBadge } from "@/components/web-badge";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
+import { getTodayTech } from "@/utils/daily-tech";
 
 function getDevMenuHint() {
   if (Platform.OS === "web") {
@@ -45,11 +46,7 @@ export default function HomeScreen() {
     },
   });
 
-  const todayTech = {
-    category: "Git",
-    name: "ブランチ",
-    description: "作業を本流から分けて、安全に並行開発できる仕組み。",
-  };
+  const todayTech = getTodayTech();
 
   return (
     <ScrollView
@@ -64,11 +61,13 @@ export default function HomeScreen() {
           </ThemedText>
         </ThemedView>
 
-        <ThemedView type="backgroundElement" style={styles.card}>
-          <ThemedText type="small">{todayTech.category}</ThemedText>
-          <ThemedText type="title">{todayTech.name}</ThemedText>
-          <ThemedText>{todayTech.description}</ThemedText>
-        </ThemedView>
+        {todayTech && (
+          <ThemedView type="backgroundElement" style={styles.card}>
+            <ThemedText type="small">{todayTech.category}</ThemedText>
+            <ThemedText type="title">{todayTech.name}</ThemedText>
+            <ThemedText>{todayTech.description}</ThemedText>
+          </ThemedView>
+        )}
 
         <ThemedText type="code" style={styles.code}>
           get started
