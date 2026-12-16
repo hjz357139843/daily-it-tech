@@ -29,3 +29,9 @@ export function getTodayTech(date: Date = new Date()): Tech | null {
   const index = getDayNumber(date) % list.length;
   return list[index];
 }
+
+/** id で techs.json から 1 件を探す。見つからなければ null。 */
+export function findTechById(id: number): Tech | null {
+  const list: Tech[] = techs;
+  return list.find((tech) => tech.id === id) ?? null;
+}

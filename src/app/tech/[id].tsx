@@ -1,0 +1,88 @@
+import { Link, useLocalSearchParams } from "expo-router";
+import { Pressable, ScrollView, StyleSheet } from "react-native";
+
+import { ExternalLink } from "@/components/external-link";
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
+import { MaxContentWidth, Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
+import { findTechById } from "@/utils/daily-tech";
+
+export default function TechDetailScreen() {
+  const theme = useTheme();
+  const { id } = useLocalSearchParams<{ id: string }>();
+
+  // URL の id は文字列なので数値に変換する（数字でなければ NaN になり、見つからない扱い）
+  const tech = findTechById(Number(id));
+
+  return (
+    <ScrollView
+      style={[styles.scrollView, { backgroundColor: theme.background }]}
+      contentContainerStyle={styles.contentContainer}
+    >
+      <ThemedView style={styles.container}>
+        {tech ? (
+          <ThemedView type="backgroundElement" style={styles.card}>
+            <ThemedText type="small">{tech.category}</ThemedText>
+            <ThemedText type="title">{tech.name}</ThemedText>
+            <ThemedText>{tech.description}</ThemedText>
+            {/* 出典はブラウザで開く（ネイティブではアプリ内ブラウザ） */}
+            <ThemedText type="small" themeColor="textSecondary">
+              出典
+            </ThemedText>
+            <ExternalLink href={tech.url as `https://${string}`}>
+              <ThemedText type="link">{tech.url}</ThemedText>
+            </ExternalLink>
+          </ThemedView>
+        ) : (
+          // id が存在しない・不正な場合は落とさずにメッセージを表示する
+          <ThemedText style={styles.notFound}>
+            指定された技術が見つかりませんでした。
+          </ThemedText>
+        )}
+
+        {/* 履歴がなくても（URL 直接アクセスなど）ホームに戻れるようにする */}
+        <Link href="/" dismissTo asChild>
+          <Pressable style={({ pressed }) => pressed && styles.pressed}>
+            <ThemedView type="backgroundElement" style={styles.backButton}>
+              <ThemedText type="small">← ホームに戻る</ThemedText>
+            </ThemedView>
+          </Pressable>
+        </Link>
+      </ThemedView>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  scrollView: {
+    flex: 1,
+  },
+  contentContainer: {
+    alignItems: "center",
+  },
+  container: {
+    width: "100%",
+    maxWidth: MaxContentWidth,
+    padding: Spacing.four,
+    alignItems: "center",
+    gap: Spacing.four,
+  },
+  card: {
+    gap: Spacing.two,
+    alignSelf: "stretch",
+    padding: Spacing.four,
+    borderRadius: Spacing.four,
+  },
+  notFound: {
+    textAlign: "center",
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+  backButton: {
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.four,
+    borderRadius: Spacing.three,
+  },
+});

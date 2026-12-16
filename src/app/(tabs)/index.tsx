@@ -1,5 +1,6 @@
 import * as Device from "expo-device";
-import { Platform, ScrollView, StyleSheet } from "react-native";
+import { Link } from "expo-router";
+import { Platform, Pressable, ScrollView, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AnimatedIcon } from "@/components/animated-icon";
@@ -62,11 +63,30 @@ export default function HomeScreen() {
         </ThemedView>
 
         {todayTech && (
-          <ThemedView type="backgroundElement" style={styles.card}>
-            <ThemedText type="small">{todayTech.category}</ThemedText>
-            <ThemedText type="title">{todayTech.name}</ThemedText>
-            <ThemedText>{todayTech.description}</ThemedText>
-          </ThemedView>
+          // カードをタップすると詳細画面へ移動する
+          <Link
+            href={{
+              pathname: "/tech/[id]",
+              params: { id: String(todayTech.id) },
+            }}
+            asChild
+          >
+            <Pressable
+              style={({ pressed }) => [
+                styles.cardPressable,
+                pressed && styles.pressed,
+              ]}
+            >
+              <ThemedView type="backgroundElement" style={styles.card}>
+                <ThemedText type="small">{todayTech.category}</ThemedText>
+                <ThemedText type="title">{todayTech.name}</ThemedText>
+                <ThemedText>{todayTech.description}</ThemedText>
+                <ThemedText type="small" themeColor="textSecondary">
+                  詳しく見る 👉
+                </ThemedText>
+              </ThemedView>
+            </Pressable>
+          </Link>
         )}
 
         <ThemedText type="code" style={styles.code}>
@@ -123,6 +143,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.four,
     borderRadius: Spacing.four,
+  },
+  cardPressable: {
+    alignSelf: "stretch",
+  },
+  pressed: {
+    opacity: 0.7,
   },
   card: {
     gap: Spacing.two,
