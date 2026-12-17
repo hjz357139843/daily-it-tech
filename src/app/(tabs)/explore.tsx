@@ -78,7 +78,7 @@ export default function HistoryScreen() {
           <ThemedView style={styles.filterRow}>
             <FilterButton label="すべて" selected={filter === 'all'} onPress={() => setFilter('all')} />
             <FilterButton
-              label="お気に入り"
+              label="後で学ぶ"
               selected={filter === 'favorites'}
               onPress={() => setFilter('favorites')}
             />
@@ -88,7 +88,7 @@ export default function HistoryScreen() {
       // 行が 0 件のときに表示する内容
       ListEmptyComponent={
         <ThemedText style={styles.emptyText} themeColor="textSecondary">
-          まだお気に入りがありません。{'\n'}詳細画面の ♡ を押すと追加できます。
+          まだ「後で学ぶ」に追加した技術がありません。{'\n'}詳細画面の ♡ を押すと追加できます。
         </ThemedText>
       }
       renderItem={({ item }) => <HistoryRow row={item} favorite={isFavorite(item.tech.id)} />}
@@ -96,7 +96,7 @@ export default function HistoryScreen() {
   );
 }
 
-/** 「すべて / お気に入り」の切り替えボタン。 */
+/** 「すべて / 後で学ぶ」の切り替えボタン。 */
 function FilterButton({
   label,
   selected,

@@ -27,7 +27,7 @@ export default function TechDetailScreen() {
           <ThemedView type="backgroundElement" style={styles.card}>
             <ThemedText type="small">{tech.category}</ThemedText>
             <ThemedText type="title">{tech.name}</ThemedText>
-            {/* お気に入りボタン：押すたびに ♡ と ♥ が切り替わる */}
+            {/* 「後で学ぶ」ボタン（中身はお気に入り機能）：押すたびに ♡ と ♥ が切り替わる */}
             <Pressable
               onPress={() => toggleFavorite(tech.id)}
               style={({ pressed }) => [
@@ -40,7 +40,7 @@ export default function TechDetailScreen() {
                 style={styles.favoriteButton}
               >
                 <ThemedText type="small">
-                  {isFavorite(tech.id) ? "♥ お気に入り済み" : "♡ 後で学ぶ"}
+                  {isFavorite(tech.id) ? "♥ 後で学ぶに追加済み" : "♡ 後で学ぶ"}
                 </ThemedText>
               </ThemedView>
             </Pressable>
