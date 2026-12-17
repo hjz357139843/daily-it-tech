@@ -35,9 +35,12 @@ export default function TechDetailScreen() {
                 pressed && styles.pressed,
               ]}
             >
-              <ThemedView type="backgroundSelected" style={styles.favoriteButton}>
+              <ThemedView
+                type="backgroundSelected"
+                style={styles.favoriteButton}
+              >
                 <ThemedText type="small">
-                  {isFavorite(tech.id) ? "♥ お気に入り済み" : "♡ お気に入りに追加"}
+                  {isFavorite(tech.id) ? "♥ お気に入り済み" : "♡ 後で学ぶ"}
                 </ThemedText>
               </ThemedView>
             </Pressable>
