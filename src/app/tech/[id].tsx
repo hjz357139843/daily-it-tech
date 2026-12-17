@@ -5,12 +5,14 @@ import { ExternalLink } from "@/components/external-link";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
+import { useFavorites } from "@/hooks/use-favorites";
 import { useTheme } from "@/hooks/use-theme";
 import { findTechById } from "@/utils/daily-tech";
 
 export default function TechDetailScreen() {
   const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   // URL の id は文字列なので数値に変換する（数字でなければ NaN になり、見つからない扱い）
   const tech = findTechById(Number(id));
@@ -25,6 +27,20 @@ export default function TechDetailScreen() {
           <ThemedView type="backgroundElement" style={styles.card}>
             <ThemedText type="small">{tech.category}</ThemedText>
             <ThemedText type="title">{tech.name}</ThemedText>
+            {/* お気に入りボタン：押すたびに ♡ と ♥ が切り替わる */}
+            <Pressable
+              onPress={() => toggleFavorite(tech.id)}
+              style={({ pressed }) => [
+                styles.favoritePressable,
+                pressed && styles.pressed,
+              ]}
+            >
+              <ThemedView type="backgroundSelected" style={styles.favoriteButton}>
+                <ThemedText type="small">
+                  {isFavorite(tech.id) ? "♥ お気に入り済み" : "♡ お気に入りに追加"}
+                </ThemedText>
+              </ThemedView>
+            </Pressable>
             <ThemedText>{tech.description}</ThemedText>
             {/* 出典はブラウザで開く（ネイティブではアプリ内ブラウザ） */}
             <ThemedText type="small" themeColor="textSecondary">
@@ -79,6 +95,14 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
+  },
+  favoritePressable: {
+    alignSelf: "flex-start",
+  },
+  favoriteButton: {
+    paddingVertical: Spacing.one,
+    paddingHorizontal: Spacing.three,
+    borderRadius: Spacing.three,
   },
   backButton: {
     paddingVertical: Spacing.two,
