@@ -9,6 +9,7 @@ import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { WebBadge } from "@/components/web-badge";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
+import { useLearningLog } from "@/hooks/use-learning-log";
 import { useTheme } from "@/hooks/use-theme";
 import { getTodayTech } from "@/utils/daily-tech";
 
@@ -34,6 +35,7 @@ function getDevMenuHint() {
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const theme = useTheme();
+  const { streak, hasReadToday } = useLearningLog();
 
   // NativeTabs insets the first ScrollView on iOS, and the bottom edge on Android.
   const contentPlatformStyle = Platform.select({
@@ -59,6 +61,16 @@ export default function HomeScreen() {
           <AnimatedIcon />
           <ThemedText type="title" style={styles.title}>
             今日の{"\n"}IT&nbsp;技術
+          </ThemedText>
+        </ThemedView>
+
+        {/* 学習記録：連続日数と、今日読んだかどうか */}
+        <ThemedView type="backgroundElement" style={styles.streakCard}>
+          <ThemedText type="smallBold">連続学習日数 📚{streak}日</ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">
+            {hasReadToday
+              ? "✅ 今日は読みました"
+              : "📖 今日はまだ読んでいません"}
           </ThemedText>
         </ThemedView>
 
@@ -142,6 +154,13 @@ const styles = StyleSheet.create({
     alignSelf: "stretch",
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.four,
+    borderRadius: Spacing.four,
+  },
+  streakCard: {
+    alignSelf: "stretch",
+    alignItems: "center",
+    gap: Spacing.one,
+    padding: Spacing.three,
     borderRadius: Spacing.four,
   },
   cardPressable: {

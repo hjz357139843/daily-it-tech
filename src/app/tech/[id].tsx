@@ -6,6 +6,7 @@ import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
 import { useFavorites } from "@/hooks/use-favorites";
+import { useLearningLog } from "@/hooks/use-learning-log";
 import { useTheme } from "@/hooks/use-theme";
 import { findTechById } from "@/utils/daily-tech";
 
@@ -13,9 +14,11 @@ export default function TechDetailScreen() {
   const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { isFavorite, toggleFavorite } = useFavorites();
+  const { isReadToday, markAsRead } = useLearningLog();
 
   // URL の id は文字列なので数値に変換する（数字でなければ NaN になり、見つからない扱い）
   const tech = findTechById(Number(id));
+  const alreadyRead = tech !== null && isReadToday(tech.id);
 
   return (
     <ScrollView
@@ -52,6 +55,22 @@ export default function TechDetailScreen() {
             <ExternalLink href={tech.url as `https://${string}`}>
               <ThemedText type="link">{tech.url}</ThemedText>
             </ExternalLink>
+            {/* 「読んだ！」ボタン：学習記録に追加する（同じ技術は 1 日 1 回だけ） */}
+            <Pressable
+              onPress={() => markAsRead(tech.id)}
+              disabled={alreadyRead}
+              accessibilityRole="button"
+              style={({ pressed }) => [
+                styles.readPressable,
+                pressed && styles.pressed,
+              ]}
+            >
+              <ThemedView type="backgroundSelected" style={styles.readButton}>
+                <ThemedText type="smallBold">
+                  {alreadyRead ? "✅ 今日読んだ" : "読んだ！"}
+                </ThemedText>
+              </ThemedView>
+            </Pressable>
           </ThemedView>
         ) : (
           // id が存在しない・不正な場合は落とさずにメッセージを表示する
@@ -104,6 +123,16 @@ const styles = StyleSheet.create({
   },
   favoriteButton: {
     paddingVertical: Spacing.one,
+    paddingHorizontal: Spacing.three,
+    borderRadius: Spacing.three,
+  },
+  readPressable: {
+    alignSelf: "stretch",
+    marginTop: Spacing.two,
+  },
+  readButton: {
+    alignItems: "center",
+    paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.three,
     borderRadius: Spacing.three,
   },
